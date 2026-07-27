@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Камшаттың туған күні</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #fdf8f5;
+      font-family: 'Montserrat', sans-serif;
+      color: #6b3e3e;
+      display: flex;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: #fffaf7;
+      min-height: 100vh;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+      position: relative;
+      padding-bottom: 60px;
+    }
+
+    /* Навигация менюі */
+    nav {
+      display: flex;
+      justify-content: space-around;
+      padding: 15px 10px;
+      background-color: #fffaf7;
+      border-bottom: 1px solid #f2e3dd;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #8c5b5b;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding-bottom: 3px;
+    }
+
+    nav a.active {
+      border-bottom: 2px solid #d96b68;
+      color: #d96b68;
+    }
+
+    /* Жоғарғы баннер бөлімі */
+    .hero {
+      padding: 20px 20px 10px 20px;
+      text-align: center;
+    }
+
+    .hero-title-sub {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.2rem;
+      color: #d96b68;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .hero-title-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      letter-spacing: 4px;
+      color: #a35353;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    .divider-heart {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 15px 0;
+      color: #d96b68;
+    }
+
+    .divider-heart::before, .divider-heart::after {
+      content: "";
+      height: 1px;
+      width: 50px;
+      background: #e8c4c4;
+      margin: 0 10px;
+    }
+
+    .poem {
+      font-style: italic;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #5c3a3a;
+      margin-bottom: 15px;
+    }
+
+    .invitation-text {
+      font-style: italic;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #5c3a3a;
+      padding: 0 10px;
+    }
+
+    /* Төрт карточка торшасы */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 20px;
+    }
+
+    .info-card {
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 20px 10px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(217, 107, 104, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-icon {
+      width: 32px;
+      height: 32px;
+      margin-bottom: 8px;
+    }
+
+    .card-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #b06d6d;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .card-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #b05252;
+    }
+
+    .btn-2gis {
+      display: inline-block;
+      margin-top: 8px;
+      background-color: #e57373;
+      color: white;
+      text-decoration: none;
+      font-size: 0.75rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 500;
+      transition: background-color 0.2s;
+    }
+
+    .btn-2gis:hover {
+      background-color: #d9534f;
+    }
+
+    .color-dots {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+    }
+
+    .dot-blue { background-color: #0066ff; }
+    .dot-red { background-color: #e60000; }
+
+    /* RSVP Бөлімі */
+    .section-box {
+      background: #ffffff;
+      margin: 10px 20px 20px 20px;
+      padding: 25px 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(217, 107, 104, 0.08);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      text-align: center;
+      color: #d96b68;
+      letter-spacing: 2px;
+    }
+
+    .form-group-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #8c4a4a;
+      margin: 15px 0 10px 0;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .radio-option {
+      background: #fdf8f5;
+      border: 1px solid #f2dfdf;
+      border-radius: 25px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #5c3a3a;
+      cursor: pointer;
+    }
+
+    .radio-option input {
+      margin-right: 12px;
+      accent-color: #d96b68;
+      width: 16px;
+      height: 16px;
+    }
+
+    .text-input {
+      width: 100%;
+      background: #fdf8f5;
+      border: 1px solid #f2dfdf;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.85rem;
+      outline: none;
+      font-family: inherit;
+      color: #5c3a3a;
+      margin-top: 5px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: #d96b68;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      margin-top: 15px;
+      text-transform: uppercase;
+    }
+
+    /* Ақ тілек бөлімі */
+    .textarea-input {
+      width: 100%;
+      height: 100px;
+      background: #ffffff;
+      border: 1px solid #f2dfdf;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.85rem;
+      outline: none;
+      font-family: inherit;
+      resize: none;
+    }
+
+    /* Төменгі авторлық бөлім */
+    .footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 10px;
+    }
+
+    .footer-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.8rem;
+      color: #d96b68;
+      line-height: 1.4;
+    }
+
+    .footer-sub {
+      font-size: 0.95rem;
+      color: #8c4a4a;
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    .footer-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.5rem;
+      color: #d96b68;
+      margin-top: 10px;
+    }
+
+    .footer-date {
+      font-size: 0.85rem;
+      color: #8c4a4a;
+      letter-spacing: 1px;
+    }
+
+    /* Музыка батырмасы */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 45px;
+      height: 45px;
+      background: #d96b68;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      cursor: pointer;
+      z-index: 1000;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Навигация -->
+    <nav>
+      <a href="#main" class="active">БАСТЫ БЕТ</a>
+      <a href="#details">ТУҒАН КҮН</a>
+      <a href="#rsvp">RSVP</a>
+    </nav>
+
+    <!-- Басты бөлім -->
+    <div class="hero" id="main">
+      <div class="hero-title-sub">Камшаттың</div>
+      <div class="hero-title-main">ТУҒАН КҮНІ</div>
+
+      <div class="divider-heart">♡</div>
+
+      <div class="poem">
+        Құрметті ағайын-туыс, достар!<br><br>
+        Қуанышқа бірге жетейік,<br>
+        Көңіл шат боп кетейік.<br>
+        Камшаттың туған күнінде<br>
+        Бас қосып бір өтейік!
+      </div>
+
+      <div class="invitation-text">
+        Сіздерді Камшаттың туған күніне арналған ақ дастарқанымыздың қадірлі қонағы болуға шын жүректен шақырамыз!
+      </div>
+    </div>
+
+    <!-- Ақпараттық 4 блок -->
+    <div class="cards-grid" id="details">
+      <div class="info-card">
+        <svg class="card-icon" fill="none" stroke="#d96b68" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 6 12 12 16 14"/></svg>
+        <div class="card-label">Уақыты:</div>
+        <div class="card-value">20:00</div>
+      </div>
+
+      <div class="info-card">
+        <svg class="card-icon" fill="none" stroke="#d96b68" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <div class="card-label">Күні:</div>
+        <div class="card-value">30.07.2026</div>
+      </div>
+
+      <div class="info-card">
+        <svg class="card-icon" fill="none" stroke="#d96b68" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div class="card-label">Өтетін орны:</div>
+        <div class="card-value" style="font-size: 1rem;">Нарын</div>
+        <!-- Жіберілген 2GIS сілтемесі енгізілді -->
+        <a href="https://2gis.kz/aktau/geo/70000001097249412" target="_blank" class="btn-2gis">2GIS арқылы көру</a>
+      </div>
+
+      <div class="info-card">
+        <svg class="card-icon" fill="none" stroke="#d96b68" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.47a1 1 0 00.99.84H6v10c0 .55.45 1 1 1h10c.55 0 1-.45 1-1V10h2.15a1 1 0 00.99-.84l.58-3.47a2 2 0 00-1.34-2.23z"/></svg>
+        <div class="card-label">Дресс-код:</div>
+        <div class="card-value" style="font-size: 0.8rem; font-weight: 500;">Көк немесе қызыл түсті киім</div>
+        <div class="color-dots">
+          <div class="dot dot-blue"></div>
+          <div class="dot dot-red"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RSVP Бөлімі -->
+    <div class="section-box" id="rsvp">
+      <div class="section-title">RSVP</div>
+      <div class="divider-heart">♡</div>
+
+      <form>
+        <div class="form-group-title">Сіз тойға келесіз бе?</div>
+
+        <label class="radio-option">
+          <input type="radio" name="attendance" value="yes" checked>
+          Иә, келемін.
+        </label>
+
+        <label class="radio-option">
+          <input type="radio" name="attendance" value="plus1">
+          Иә, +1 қонақпен келемін.
+        </label>
+
+        <label class="radio-option">
+          <input type="radio" name="attendance" value="no">
+          Өкінішке қарай, келе алмаймын.
+        </label>
+
+        <div class="form-group-title" style="margin-top: 15px; text-transform: none;">
+          Егер +1 қонақпен келсеңіз, кіммен келесіз?
+        </div>
+        <input type="text" class="text-input" placeholder="Атыңызды жазыңыз">
+
+        <button type="button" class="btn-submit">ЖАУАП ЖІБЕРУ</button>
+      </form>
+    </div>
+
+    <!-- Тілек жазу бөлімі -->
+    <div class="section-box">
+      <div class="form-group-title" style="font-size: 0.9rem; display: flex; align-items: center; gap: 5px;">
+        🌸 АҚ ТІЛЕГІҢІЗ:
+      </div>
+      <textarea class="textarea-input" placeholder="Жақсы тілегіңізді жазыңыз..."></textarea>
+    </div>
+
+    <!-- Төменгі бөлім -->
+    <div class="footer">
+      <div class="divider-heart">♡</div>
+      <div class="footer-text">Қуанышымызға ортақ болып,<br>ақ тілегіңізді арқауға айналдырыңыз!</div>
+      <div class="footer-sub">Сіздерді асыға күтеміз! ♡</div>
+      <div class="footer-name">Камшат</div>
+      <div class="footer-date">30.07.2026</div>
+    </div>
+
+    <!-- Музыка батырмасы -->
+    <div class="music-btn">♬</div>
+  </div>
+
+</body>
+</html>
